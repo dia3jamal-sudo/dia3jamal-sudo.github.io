@@ -41,7 +41,7 @@ const fuehre=(g,i,k,jx,x,y,a,mx,my)=>{g[i].setAttribute('transform',`translate($
 const mix=(a,b,v)=>a+(b-a)*v,RING='M22 78V24H134V126H22V78',P=(a)=>a;
 const wirestat=ln(RING),flow=(g,i,t,on)=>{fl(g[i],t*1.700);show(g[i],on)};
 function F(i,f){return`<path data-i="${i}" d="M0 0" fill="${f}"/>`}
-const KO=document.documentElement.lang==='en'?'.':',';
+const KO=document.documentElement.lang==='de'?',':'.';
 const gen=(x,y)=>ci(x,y,21,BG,`stroke="${DK}" stroke-width="4"`)+tx(x,y+7,'G','#17181a',20),welle=(x,y,w,h)=>re(x,y,w,h,'#17181a','rx="4"')+ln(`M${x+5} ${y+h/2}h${w-10}`,'#6d7286',1.500)+P2k('o','#5ff09f'),kurve=(e,x,y,w,h,f)=>{let d='';for(let i=0;i<=40;i++)d+=(i?'L':'M')+(x+5+(w-10)*i/40).toFixed(1)+' '+(y+h/2-f(i/40)*(h/2-6)).toFixed(1);e.setAttribute('d',d)};
 const haken=(x,y,i,s=1)=>G(i,`<g transform="translate(${x} ${y}) scale(${s})">${ln('M-11 0L-3 9L13 -11','#1ba35a',6)}</g>`),led=(x,y,i,r=7)=>ci(x,y,r,'#c9ccd3',`stroke="${DK}" stroke-width="2.500" data-i="${i}"`),an=(e,v,c='#19d26b')=>e.setAttribute('fill',v?c:'#c9ccd3'),pf=(x1,y1,x2,y2,c=PK,w=5)=>{const a=Math.atan2(y2-y1,x2-x1),q=(l,b)=>`${(x2-l*cos(a)-b*sin(a)).toFixed(1)} ${(y2-l*sin(a)+b*cos(a)).toFixed(1)}`;return ln(`M${x1} ${y1}L${q(9,0)}`,c,w)+pa(`M${x2} ${y2}L${q(13,8)}L${q(13,-8)}z`,c)};
 const mann=(i,c='#50307f')=>G(i,ci(0,-46,9,'#f0b48a')+re(-9,-35,18,26,c,'rx="7"')+ln('M-4 -10V8M4 -10V8',DK,6)),kast=(x,y,w,h,f='#6d7286',r=5)=>re(x,y,w,h,f,`rx="${r}" stroke="${DK}" stroke-width="3"`);
