@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPS mit Dia</title>
-<meta name="description" content="SPS einfach erklärt, auf Deutsch und Kurdisch (Sorani).">
-<meta property="og:title" content="SPS mit Dia">
-<meta property="og:description" content="SPS einfach erklärt, auf Deutsch und Kurdisch (Sorani).">
+<title>Mechatronik mit Dia</title>
+<meta name="description" content="Mechatronik einfach erklärt, auf Deutsch, Kurdisch (Sorani) und Englisch.">
+<meta property="og:title" content="Mechatronik mit Dia">
+<meta property="og:description" content="Mechatronik einfach erklärt, auf Deutsch, Kurdisch (Sorani) und Englisch.">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:linear-gradient(100deg,#ab8bff 10%,#ff7ab8 90%);color:#17181a;font:20px/1.6 Arial,sans-serif;padding:16px}a{color:inherit;font-weight:700}</style>
 <script>
-// Leitet auf die Website weiter, auch bei falsch geschriebenen Adressen.
-var p = location.pathname, l = p.toLowerCase(), t = '/SPS-/';
-if (l.indexOf('ckb') > -1) t += 'ckb.html';
-else if (l.slice(-4) === '.pdf') t += 'SPS-verstehen-und-bauen.pdf';
-if (p !== t && p !== '/SPS-/') location.replace(t);
+// Falsch geschriebene SPS-Adressen gehen zur SPS-Seite, alles andere zur Startseite.
+var p = location.pathname, l = p.toLowerCase(), k = l.indexOf('ckb') > -1, e = /(^|[\/-])en(\.html)?\/?$/.test(l), t = '/';
+if (l.slice(-4) === '.pdf') t = '/SPS-/SPS-verstehen-und-bauen.pdf';
+else {
+  if (l.indexOf('sps') > -1) t = '/SPS-/';
+  t += k ? 'ckb.html' : e ? 'en.html' : '';
+}
+if (p !== t) location.replace(t);
 </script>
-</head><body><p><a href="/SPS-/">Zur Website: SPS mit Dia</a></p><p lang="ckb" dir="rtl"><a href="/SPS-/ckb.html">بۆ ماڵپەڕە کوردییەکە</a></p></body></html>
+</head><body><p><a href="/">Zur Website: Mechatronik mit Dia</a></p><p lang="ckb" dir="rtl"><a href="/ckb.html">بۆ ماڵپەڕە کوردییەکە</a></p></body></html>

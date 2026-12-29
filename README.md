@@ -1,3 +1,5 @@
-# dia3jamal-sudo.github.io
+# Mechatronik mit Dia
 
-Leitet auf https://dia3jamal-sudo.github.io/SPS-/ weiter, auch bei falsch geschriebenen Adressen (`404.html`).
+Private Lernseite auf Deutsch, Kurdisch (Sorani) und Englisch: https://dia3jamal-sudo.github.io
+
+Der SPS-Teil liegt im Repository `SPS-`.
