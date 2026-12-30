@@ -1,0 +1,12 @@
+// Pneumatik: Kopfbild, Kraftrechner, Ventile lesen
+{const $=i=>document.getElementById(i),de=()=>document.documentElement.lang==='de',z=(v,n=0)=>v.toLocaleString(de()?'de-AT':'en-GB',{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+const H=FL.plan($('hp'),FL.kette({z:'dw',s:'knopf',r:'los',d:'-'}));FL.halt($('ha'),v=>H.eins['1S1']=v);
+const D=[16,20,25,32,40,50,63,80,100,125,160],d=[6,8,10,12,16,20,20,25,25,32,40];
+const kraft=()=>{const p=+$('kp').value,i=+$('kd').value,A=Math.PI*D[i]**2/4,B=A-Math.PI*d[i]**2/4,F=p*A/10,R=p*B/10,h=8+D[i]*.95,s=Math.max(5,d[i]*.95),y=95-h/2;$('kpv').textContent=z(p,1)+' bar';$('kdv').textContent=D[i]+' mm';$('k1').textContent=z(F)+' N';$('k2').textContent=z(R)+' N';$('k3').textContent=z(F/9.81)+' kg';$('k4').textContent=z((A+B)*100/1e6*(p+1),2)+' l';
+$('ks').innerHTML=`<rect x="20" y="${y}" width="190" height="${h}" fill="#eceae5" stroke="#2b1457" stroke-width="4"/><rect x="22" y="${y+2}" width="98" height="${h-4}" fill="#8cc3f7" opacity="${.35+p*.065}"/><rect x="120" y="${y+1}" width="14" height="${h-2}" fill="#2b1457"/><rect x="134" y="${95-s/2}" width="130" height="${s}" fill="#8a90a3" stroke="#2b1457" stroke-width="2"/>`+[-1,0,1].map(k=>FL.pfeil(60,95+k*h*.3,108,95+k*h*.3,'#fffdf7')).join('')+`<g>${FL.l('M276 95H'+(300+Math.sqrt(F)*.55),14,'#ff5c9f')}<path d="M${298+Math.sqrt(F)*.55} 74l28 21 -28 21z" fill="#ff5c9f"/></g>`+FL.tx(306,56,'F',24)};
+$('kp').oninput=$('kd').oninput=kraft;addEventListener('sprache',kraft);kraft();
+let V,art='v32',st=0;const zeig=()=>{const L=[],K=[{id:'V',t:art,x:art==='v53'?116:150,y:70,l:art==='v53'?'magnet':'knopf',r:art==='v53'?'magnet':'feder',name:' ',on0:art==='v53'?0:0},{id:'q',t:'q',x:0,y:0}],k=K[0],P=FL.POR[art];K[1].x=k.x+P[1][0];K[1].y=148;L.push(['V.1','q.1']);
+const aus=Object.keys(P).filter(q=>!P[q][1]);aus.forEach((q,n)=>{K.push({id:'o'+q,t:'q',leer:1,x:k.x+P[q][0],y:22,aus:1});L.push(['V.'+q,'o'+q+'.1'])});K.filter(x=>x.aus).forEach(x=>{x.t='ende'});V=FL.plan($('vs'),{w:320,h:176,K,L,ein:{}});st=0};
+$('vu').onclick=()=>{if(art==='v53'){st=(st+1)%4;V.K.V.on=[0,1,0,-1][st]}else V.eins.V=V.eins.V?0:1};
+document.querySelectorAll('[data-v]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{art=b.dataset.v;document.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-vt]').forEach(e=>e.hidden=e.dataset.vt!==art);zeig()}});zeig();
+FL.zeichen();FL.quiz();FL.lauf(t=>{H.schritt(t);H.malen(t);V.schritt(t);V.malen(t)})}
