@@ -65,10 +65,10 @@ ol li:nth-child(even){background:#cdb6ff}dl div,dl div:nth-child(even),thead th{
 .side .home{color:#fff;font-size:20px;font-weight:700;line-height:1.15;text-decoration:none;margin-inline-end:auto}
 .side .sw{border-color:#fff}.side .sw button{color:#fff;padding:0 11px;font-size:16px}.side .sw button[aria-pressed=true]{background:#fff;color:#2b1457}
 #mb{min-height:48px;padding:0 14px;background:#ff7ab8;color:#17181a;font-size:17px;display:flex;align-items:center;gap:9px}#mb i{width:20px;height:14px;border-block:3px solid;position:relative}#mb i::after{content:"";position:absolute;inset:2.5px 0 auto;border-top:3px solid}
-.menu{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;padding:4px 0 12px}.open .menu{display:flex}
+.menu{display:none;width:100%;flex-direction:column;flex-wrap:nowrap;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-items:stretch;gap:2px;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;padding:4px 0 12px}.open .menu{display:flex}
 .menu a,.menu a:first-child{font-size:19px;font-weight:600;line-height:1.3;padding:11px 14px;border-radius:6px;color:#fff;margin:0}.menu a:hover{background:#ffffff1f;text-decoration:none}
 .menu a[aria-current]{background:linear-gradient(100deg,#ab8bff 10%,#ff7ab8 90%);color:#17181a}[dir=rtl] .menu a[aria-current]{background:linear-gradient(260deg,#ab8bff 10%,#ff7ab8 90%)}
-.menu .sub{font-size:17px;font-weight:400;padding:8px 14px;margin-inline-start:16px;border-inline-start:2px solid #ab8bff;border-radius:0}.menu hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:8px 0}
+.menu .sub{font-size:17px;font-weight:400;padding:8px 14px;margin-inline-start:16px;border-inline-start:2px solid #ab8bff;border-radius:0}.menu>*{flex:none}.menu hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:8px 0}
 html{scroll-padding-top:84px}.hero{padding-top:clamp(24px,3vw,44px)}
 @media(min-width:1000px){html{scroll-padding-top:16px}body{padding-inline-start:264px}.side{position:fixed;inset-block:0;inset-inline-start:0;width:264px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:18px;padding:24px 14px;overflow-y:auto}.side .home{font-size:26px;margin:0;padding:0 14px}.side .sw{margin:0 14px;flex:none}.side .sw button{flex:1}#mb{display:none}.menu{display:flex;max-height:none;overflow:visible;padding:0}}
 @media(min-width:1000px) and (max-width:1280px){.grid,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
