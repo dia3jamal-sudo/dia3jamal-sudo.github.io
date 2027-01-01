@@ -128,3 +128,4 @@
 #t-mini .t-dt,.t-pmi .t-dt{align-self:center;color:#cfe0f5;font-size:13px;font-weight:700;padding:0 6px}#tp #t-nw [data-ko].m .hit,#tp #t-nw [data-ko].m rect{stroke:#1f74d1;stroke-width:2;fill:#cddff3}
 #t-stat .t-as{font-style:normal;font-size:13px;color:#cdeed8;align-self:center;margin-inline:12px;white-space:nowrap}#t-stat .t-as.nein{color:#ffd9a8}.t-pro .t-as{display:block;font-style:normal;font-size:13px;color:#00693a;margin-top:4px}@media(max-width:899px){#t-stat .t-as{margin-inline:8px;font-size:12px}}
 #tp text.ko{font-size:12px;font-weight:400;font-family:Barlow,"Noto Sans Arabic",Arial,sans-serif;fill:#2c6a45;direction:ltr}#tp text.ko.ar{direction:rtl}
+#tp .kr{cursor:pointer;outline:none}#tp .kr .hit{fill:transparent}#tp .kr:hover .hit{fill:#dbe9fb}#tp .kr.m .hit{fill:#cfe2f8;stroke:#1f6fd1;stroke-width:1.5}#tp .kr:focus-visible .hit{stroke:#1f6fd1;stroke-width:2}#tp .kr.m .ng,#tp .kr:hover .ng{stroke:#1f6fd1}
