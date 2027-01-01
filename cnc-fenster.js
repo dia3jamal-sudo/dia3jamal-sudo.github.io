@@ -1,18 +1,18 @@
 // CNC-Labor: Fenster mit der Maus, dem Finger oder den Pfeiltasten größer und kleiner ziehen
 (()=>{const g=i=>document.getElementById(i),C=g('cn'),R=g('c-raum'),E=g('c-ed'),B=g('c-bild'),U=g('c-unten');if(!R||!E||!B||!U)return;
-const KEY=g('h-gl')?'hand-fenster':'cnc-fenster',T=(d,k,e)=>{const l=document.documentElement.lang;return l==='ckb'?k:l==='en'?e:d};
+const ROB=!!g('b-gl'),KEY=ROB?'rob-fenster':g('h-gl')?'hand-fenster':'cnc-fenster',T=(d,k,e)=>{const l=document.documentElement.lang;return l==='ckb'?k:l==='en'?e:d};
 let m={};try{const x=JSON.parse(localStorage[KEY]);if(x&&typeof x==='object')m=x}catch{}
 const breit=()=>innerWidth>=900,
 // Name der Aufteilung: x = Breite links, y = Höhe Bild; h, p, s = Handy mit Bausteinen, G-Code, Simulation
-ky=()=>breit()?C.dataset.t==='zei'?'yz':'y':C.dataset.mo==='b'?'h':C.dataset.b==='sim'?'s':'p',
-std=k=>{const r=R.getBoundingClientRect();return k==='x'?Math.max(330,r.width*.38)/r.width:k==='y'?1-220/r.height:k==='yz'?1-Math.min(380,r.height*.46)/r.height:k==='h'?.36:C.dataset.t==='zei'?.54:.68},
+quer=()=>ROB&&!breit()&&innerHeight<=520,ky=()=>ROB?breit()?'y':C.dataset.b==='prog'?'rp':C.dataset.tab==='bau'?'rb':'rs':breit()?C.dataset.t==='zei'?'yz':'y':C.dataset.mo==='b'?'h':C.dataset.b==='sim'?'s':'p',
+std=k=>{const r=R.getBoundingClientRect();return k==='rp'?.34:k==='rb'?1-Math.min(306,r.height*.56)/r.height:k==='rs'?1-190/r.height:k==='x'?Math.max(330,r.width*.38)/r.width:k==='y'?1-220/r.height:k==='yz'?1-Math.min(380,r.height*.46)/r.height:k==='h'?.36:C.dataset.t==='zei'?.54:.68},
 klemm=(k,v)=>{const r=R.getBoundingClientRect(),n=k==='x'?r.width:r.height,a=Math.min(.45,(k==='x'?290:90)/n);return Math.max(a,Math.min(1-a,v))},
 wert=k=>klemm(k,typeof m[k]==='number'&&m[k]>0&&m[k]<1?m[k]:std(k)),
 sichern=()=>{try{localStorage[KEY]=JSON.stringify(m)}catch{}};
 const V=document.createElement('div'),H=document.createElement('div');V.className='w-gr w-v';H.className='w-gr w-h';
 for(const[G,o]of[[V,'vertical'],[H,'horizontal']]){G.innerHTML=`<i role="separator" tabindex="0" aria-orientation="${o}" aria-valuemin="0" aria-valuemax="100"></i><button type="button"></button>`;R.append(G)}
 C.classList.add('w-an');
-const legen=()=>{const r=R.getBoundingClientRect();if(!r.width||!r.height)return;const b=breit(),zx=b&&!!m.zx,zy=!!m.zy,x=wert('x'),y=wert(ky());
+const legen=()=>{const r=R.getBoundingClientRect();if(!r.width||!r.height)return;if(quer()){R.style.removeProperty('grid-template');V.hidden=H.hidden=true;C.classList.remove('w-zx','w-zy');return}H.hidden=false;const b=breit(),zx=b&&!!m.zx,zy=!!m.zy,x=wert('x'),y=wert(ky());
 C.classList.toggle('w-zx',zx);C.classList.toggle('w-zy',zy);
 R.style.setProperty('grid-template',(zy?'minmax(0,1fr) 0px':`minmax(0,${y}fr) minmax(0,${1-y}fr)`)+'/'+(!b?'minmax(0,1fr)':zx?'0px minmax(0,1fr)':`minmax(0,${x}fr) minmax(0,${1-x}fr)`),'important');
 // Griffe genau auf die Lücken legen
@@ -29,6 +29,6 @@ i.ondblclick=()=>{delete m[key()];delete m[v?'zx':'zy'];legen();sichern()};
 i.onkeydown=e=>{const d=(v?{ArrowLeft:-1,ArrowRight:1}:{ArrowUp:-1,ArrowDown:1})[e.key];if(!d)return;e.preventDefault();e.stopPropagation();setz(key(),wert(key())+d*.03);sichern()};
 G.lastChild.onclick=()=>{const k=v?'zx':'zy';if(m[k])delete m[k];else m[k]=1;legen();sichern()}}
 // Ein verstecktes Fenster kommt wieder, wenn dort etwas Wichtiges erscheint
-let t0=C.dataset.t,b0=C.dataset.b,m0=C.dataset.mo;
-new MutationObserver(()=>{const{t,b,mo}=C.dataset;if(t!==t0&&/^(mel|zei|wkz|sw|roh)$/.test(t)||!breit()&&(b!==b0||mo!==m0))delete m.zy;if(mo!==m0)delete m.zx;t0=t;b0=b;m0=mo;legen()}).observe(C,{attributes:true,attributeFilter:['data-b','data-mo','data-t']});
+let a0=C.dataset.tab,t0=C.dataset.t,b0=C.dataset.b,m0=C.dataset.mo;
+new MutationObserver(()=>{const{t,b,mo,tab}=C.dataset;if(tab!==a0&&a0)delete m.zy;a0=tab;if(t!==t0&&/^(mel|zei|wkz|sw|roh)$/.test(t)||!breit()&&(b!==b0||mo!==m0))delete m.zy;if(mo!==m0)delete m.zx;t0=t;b0=b;m0=mo;legen()}).observe(C,{attributes:true,attributeFilter:['data-tab','data-b','data-mo','data-t']});
 new ResizeObserver(legen).observe(R);addEventListener('sprache',()=>setTimeout(legen));legen()})();
