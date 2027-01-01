@@ -71,3 +71,11 @@
 .c-gz{display:grid;gap:3px}#cn .c-gz details{border:1px solid var(--h);border-radius:4px;margin:0;padding:0}#cn .c-gz summary{cursor:pointer;padding:6px 10px;font-size:15px}#cn .c-gz summary code{font:600 15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:none;padding:0}#cn .c-gz .c-er{padding:4px 12px 10px}
 #c-tour{display:flex;gap:12px;align-items:center;background:#ffe9a8;color:#1d1a26;padding:9px 14px;font-size:16px;line-height:1.35;flex:none}#c-tour span{flex:1}#cn #c-tour span[dir=rtl]{text-align:right}#cn #c-tour button{background:#fff;border:1px solid #a88300;padding:8px 12px;min-height:42px}#cn .zeig{outline:4px solid #ff9d00!important;outline-offset:-1px;animation:zeig 1s infinite alternate;position:relative;z-index:2}@keyframes zeig{to{outline-color:#ffd76a}}@media(prefers-reduced-motion:reduce){#cn .zeig{animation:none}}
 @media(max-width:899px){#cn[data-mo=b] #c-raum{grid-template:36% minmax(0,1fr)/minmax(0,1fr)!important}#cn[data-mo=b] #c-bild{display:block;order:-1}#cn[data-mo=b][data-b=prog] #c-unten,#cn[data-mo=b][data-b=sim] #c-ed{display:none}#cn[data-mo=b] #c-unten{display:flex}#cn[data-mo=b][data-b=prog] #c-unten{display:none}#cn[data-mo=b] #c-pos{display:none}#cn[data-mo=b] #c-vw{top:auto;bottom:8px}.c-sk{max-height:150px}#cn #c-mo{display:none}#cn #c-reiter{grid-template-columns:repeat(3,1fr)}#cn #c-reiter button{padding:11px 4px}#c-tour{padding:7px 10px;font-size:15px}.bp{grid-template-columns:repeat(4,1fr)}#cn .bp button{font-size:13px;padding:6px 2px;overflow-wrap:anywhere}}
+#cn .bx .bwz{grid-template-columns:minmax(0,1fr);gap:2px;font-weight:600}
+#cn .bwz select{width:100%;min-width:0;text-overflow:ellipsis}
+.c-wn{border:1px solid var(--l);background:#f7f5fb;padding:8px 10px;margin-bottom:8px}
+.c-wn>div{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-top:4px}
+#cn .c-wn label{display:grid;gap:3px;font-size:14px;font-weight:600}
+#cn .c-wn input{width:90px}
+#cn .c-wn button,#cn .c-wz [data-wx]{min-height:44px;padding:4px 14px;border:1px solid var(--l);background:#fff}
+#cn .c-wz [data-wx]{min-height:36px;padding:2px 10px;font-size:14px}
