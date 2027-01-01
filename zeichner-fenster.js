@@ -28,5 +28,14 @@ i.onpointerup=i.onpointercancel=i.onlostpointercapture=()=>{if(!z)return;if(z.w)
 i.ondblclick=()=>{delete m[key()];delete m[v?'zx':'zy'];legen();sichern()};
 i.onkeydown=e=>{let d=(v?{ArrowLeft:-1,ArrowRight:1}:{ArrowUp:-1,ArrowDown:1})[e.key];if(!d)return;e.preventDefault();e.stopPropagation();if(v&&rtl())d=-d;setz(key(),klemm(key(),wert(key()))+d*.03);sichern()};
 G.lastChild.onclick=()=>{const k=v?'zx':'zy';if(m[k])delete m[k];else m[k]=1;legen();sichern()}}
+// Werkzeuge über und Maße unter der Zeichnung mit einem Pfeil ein- und ausklappen
+const W=g('d-wz'),E=g('d-ei'),O=document.createElement('button'),N=document.createElement('button');
+O.className='z-kl z-klo';N.className='z-kl z-klu';O.type=N.type='button';g('d-zf').before(O);E.before(N);O.setAttribute('aria-controls','d-st d-sb d-wz');N.setAttribute('aria-controls','d-ei');
+const klapp=()=>{const o=!!m.to,w=W.querySelector('[aria-pressed=true]'),foto=/^(foto|finde)$/.test(w?.dataset.w||''),u=!!m.un&&!foto;
+C.classList.toggle('z-to',o);C.classList.toggle('z-un',u);N.hidden=!!m.un&&foto;
+const t=(G,zu,pf,tx)=>{const h=`<b>${pf}</b><span></span>`;if(G.innerHTML.slice(0,10)!==h.slice(0,10))G.innerHTML=h;const p=G.lastChild;if(p.textContent!==tx)p.textContent=tx;G.setAttribute('aria-expanded',!zu);G.title=zu?T('Ausklappen','بیکەرەوە','Open'):T('Einklappen: mehr Platz für die Zeichnung','بیشارەوە: شوێنی زیاتر بۆ نەخشەکە','Fold in: more room for the drawing')};
+t(O,o,o?'▾':'▴',T('Werkzeuge','ئامرازەکان','Tools')+(o&&w?': '+w.textContent.trim():''));t(N,u,u?'▴':'▾',T('Maße und Werte','پێوانە و نرخەکان','Sizes and values'))};
+for(const[G,k]of[[O,'to'],[N,'un']])G.onclick=()=>{if(m[k])delete m[k];else m[k]=1;klapp();sichern()};
+new MutationObserver(klapp).observe(W,{childList:true});addEventListener('sprache',()=>setTimeout(klapp));klapp();
 // Löcher, Nuten und Aufgaben brauchen das untere Fenster: beim Antippen eines Reiters wieder zeigen
 new MutationObserver(legen).observe(C,{attributes:true,attributeFilter:['data-b','data-g3']});new ResizeObserver(legen).observe(R);new ResizeObserver(()=>z||legen()).observe(B);addEventListener('sprache',()=>setTimeout(legen));legen()})();
