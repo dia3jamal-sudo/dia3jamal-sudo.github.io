@@ -91,3 +91,25 @@
 .c-sw .kl{font-size:14px}
 #cn .c-sw .c-wn input{width:120px}
 #cn .bf.hw{background:#fff4cf;color:#4a3500;border-color:#d9a400}
+#cn .bx .bwb{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:end}
+#cn .wb-b{padding:0;width:84px;height:63px;min-height:0;border:1px solid var(--l);border-radius:5px;background:#dcdce0;overflow:hidden;cursor:zoom-in}
+#cn .wb-b img{display:block;width:100%;height:100%;object-fit:cover}
+#cn .c-wz>div{grid-template-columns:84px 1fr 82px}
+#c-wb{width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:2px solid var(--d);border-radius:8px;background:#fff;color:#1d1a26;overflow:hidden;margin:auto}
+#c-wb[open]{display:flex;flex-direction:column}
+#c-wb::backdrop{background:rgba(20,10,40,.6)}
+#cn .wb-k{display:flex;align-items:center;gap:10px;background:var(--d);color:#fff;padding:6px 6px 6px 14px;font-size:17px;flex:none}
+#cn .wb-k strong{flex:1;color:#fff}
+#cn .wb-k button{min-width:44px;min-height:44px;color:#fff;background:none;border:0;font-size:20px}
+#cn .wb-i{overflow:auto;padding-bottom:12px}
+#cn .wb-i p{margin:10px 14px 0;font-size:16px;line-height:1.45}
+#cn .wb-i [dir=rtl],#cn .wb-k [dir=rtl]{text-align:right}
+#cn .wb-g{display:block;width:100%;height:auto;max-height:48dvh;object-fit:cover}
+#cn button.wb-n{display:block;margin:12px 14px 0;min-height:46px;padding:8px 18px;background:#b3246e;color:#fff;border:0;border-radius:5px;font-weight:700;font-size:16px}
+#cn p.wb-n{font-weight:700;color:#00632f}
+#cn .wb-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:14px 14px 0}
+#cn .wb-l button{padding:0;border:2px solid var(--l);border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-align:center;min-height:0}
+#cn .wb-l button[aria-current]{border-color:#b3246e}
+#cn .wb-l img{width:100%;height:auto;display:block}
+#cn .wb-l span{overflow-wrap:anywhere;padding:4px;font-size:13px;line-height:1.25;width:100%;text-align:center}
+#cn .wb-i .wb-h{font-size:14px;color:#4b4160}
