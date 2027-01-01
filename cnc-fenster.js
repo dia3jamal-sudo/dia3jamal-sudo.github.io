@@ -1,6 +1,6 @@
 // CNC-Labor: Fenster mit der Maus, dem Finger oder den Pfeiltasten größer und kleiner ziehen
 (()=>{const g=i=>document.getElementById(i),C=g('cn'),R=g('c-raum'),E=g('c-ed'),B=g('c-bild'),U=g('c-unten');if(!R||!E||!B||!U)return;
-const KEY='cnc-fenster',T=(d,k,e)=>{const l=document.documentElement.lang;return l==='ckb'?k:l==='en'?e:d};
+const KEY=g('h-gl')?'hand-fenster':'cnc-fenster',T=(d,k,e)=>{const l=document.documentElement.lang;return l==='ckb'?k:l==='en'?e:d};
 let m={};try{const x=JSON.parse(localStorage[KEY]);if(x&&typeof x==='object')m=x}catch{}
 const breit=()=>innerWidth>=900,
 // Name der Aufteilung: x = Breite links, y = Höhe Bild; h, p, s = Handy mit Bausteinen, G-Code, Simulation
