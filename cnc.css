@@ -113,3 +113,16 @@
 #cn .wb-l img{width:100%;height:auto;display:block}
 #cn .wb-l span{overflow-wrap:anywhere;padding:4px;font-size:13px;line-height:1.25;width:100%;text-align:center}
 #cn .wb-i .wb-h{font-size:14px;color:#4b4160}
+.bz{display:flex;align-items:center}
+#cn .bz .bk{flex:1;width:auto;min-width:0;padding:6px 4px}
+.bgr{flex:none;width:34px;align-self:stretch;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bgr svg{width:12px;height:20px}
+.bgr path{fill:none;stroke:#6d6580;stroke-width:3;stroke-linecap:round}
+#cn .bk .bn{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;line-height:1.25}
+#cn .bk .bn>span{flex:0 1 auto;overflow-wrap:anywhere}
+.bpf{flex:none;display:flex;gap:4px;padding-inline-end:6px}
+#cn .bpf button{width:42px;min-height:44px;padding:0;border:1px solid var(--l);border-radius:5px;background:#f1edf7;text-align:center;font-size:14px}
+#cn .bpf button:disabled{opacity:.35}
+#cn .brp{display:block;margin:8px 12px 10px;min-height:44px;padding:8px 14px;border:0;border-radius:5px;background:#b3246e;color:#fff;font-weight:700;font-size:15px;text-align:start}
+.bs.bzi{position:relative;z-index:3;box-shadow:0 8px 22px #24114755}
+.bs.bzi .bgr{cursor:grabbing}
