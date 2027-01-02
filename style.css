@@ -162,3 +162,6 @@ html:not([lang=de]) .d,html:not([lang=ckb]) .k,html:not([lang=en]) .e,html[lang=
 .echt{padding-block:clamp(20px,3vw,40px)}.echt figure{margin:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.5vw,52px);align-items:center}.echt.hoch figure{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
 .echt img{display:block;width:100%;height:auto;border-radius:14px}.echt h2{margin-bottom:12px}.echt ul{margin:14px 0 0;padding-inline-start:1.2em}.echt li{margin:6px 0}.echt small{display:block;margin-top:16px;font-size:14px;line-height:1.5}.echt small a{color:inherit}
 @media(max-width:760px){.echt figure,.echt.hoch figure{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* Tablet: fester Streifen am oberen Rand, damit das System dort keinen Seiteninhalt verschwimmen lässt */
+@media(any-pointer:coarse) and (min-width:561px) and (max-width:999px){.side{padding-top:max(env(safe-area-inset-top),20px)}html{scroll-padding-top:96px}}
+@media(any-pointer:coarse) and (min-width:1000px){body::before{content:"";position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),20px);background:#2b1457;z-index:8;pointer-events:none}body{padding-top:20px}html{scroll-padding-top:36px}.side{padding-top:34px}}
