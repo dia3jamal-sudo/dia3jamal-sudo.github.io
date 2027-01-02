@@ -22,25 +22,26 @@ set('ZY:B',1206,62,'f');set('ZY:A',1496,62,'f');set('DR:1',1290,232,'f');set('DR
 set('V1:2',1290,306,'f');set('V1:4',1386,306,'f');set('V1:1',1338,420,'f');reihe('MB1',1128,24,414,'f',['XG1','XG2','PE']);reihe('MB2',1494,24,414,'f',['XG1','XG2','PE']);set('AZ:2',1606,520,'f');
 const SY=i=>792+i*118;for(const i of[0,1,2,3]){const y=SY(i);set(`SF${i}:13`,1506,y,'f');set(`SF${i}:14`,1506,y+44,'f');set(`SF${i}:21`,1536,y,'f');set(`SF${i}:22`,1536,y+44,'f');set(`PF${i}:x1`,1566,y,'f');set(`PF${i}:x2`,1566,y+44,'f')}set('U2:PE',1572,752,'f');
 // ---------- Kabel von den Verschraubungen zu den Geräten
-const ziel=p=>/^MA1/.test(p)?'MA1':/^(XD2|BG1)/.test(p)?'XD2':/^BG4/.test(p)?'BG4':/^BG5/.test(p)?'BG5':ort(p)==='S'?'S':'XD3',ZP={MA1:[214,262],XD2:[146,540],BG4:[344,500],BG5:[524,360],XD3:[860,540],S:[1510,700]};
-let kab={};const kabel=p=>{kab={};const l=VK.alle(p).filter(v=>v.c),o=['MA1','XD2','BG4','BG5','XD3','S'];const n=[...new Set(l.map(v=>v.c))].map(c=>({c,z:ziel(ort(l.find(v=>v.c===c).a)==='U'?l.find(v=>v.c===c).b:l.find(v=>v.c===c).a)})).sort((a,b)=>o.indexOf(a.z)-o.indexOf(b.z)||(a.c<b.c?-1:1));let x3=0;
-n.forEach((k,i)=>{const[fx,fy]=ZP[k.z],gx=k.z==='S'?1090:170+i*128;kab[k.c]={...k,gx,fx:fx+(k.z==='XD3'?x3++*90:0),fy}});return kab},
+const ziel=p=>/^MA1/.test(p)?'MA1':/^(XD2|BG1)/.test(p)?'XD2':/^BG4/.test(p)?'BG4':/^BG5/.test(p)?'BG5':ort(p)==='S'?'S':'XD3',ZP={MA1:[214,262],XD2:[146,540],BG4:[344,500],BG5:[524,360],XD3:[800,540],S:[1510,700]};
+let kab={};const kabel=p=>{kab={};const l=VK.alle(p).filter(v=>v.c),o=['MA1','XD2','BG4','BG5','XD3','S'];const erst=c=>Math.min(...l.filter(v=>v.c===c).map(v=>P[/^XD3/.test(v.a)?v.a:v.b].x));const n=[...new Set(l.map(v=>v.c))].map(c=>({c,z:ziel(ort(l.find(v=>v.c===c).a)==='U'?l.find(v=>v.c===c).b:l.find(v=>v.c===c).a)})).sort((a,b)=>o.indexOf(a.z)-o.indexOf(b.z)||(a.z==='XD3'?erst(a.c)-erst(b.c):a.c<b.c?-1:1));
+n.forEach((k,i)=>{const[fx,fy]=ZP[k.z],gx=k.z==='S'?1090:170+i*128;const pl=k.z==='XD3'?(erst(k.c)<840?0:2):0;kab[k.c]={...k,gx,fx:fx+pl*52,fy,pl,ad:l.filter(v=>v.c===k.c).map(v=>[kn(v.a),kn(v.b)].sort().join())}});return kab},
 kabelvon=(w,L)=>{const f=ort(w.a)==='U'?w.b:w.a,t=L.find(v=>v.c&&(kn(v.a)===kn(f)||kn(v.b)===kn(f)))||Object.values(kab).find(k=>k.z===ziel(f));return t&&kab[t.c]};
 // ---------- Weg einer Leitung durch die Kanäle
 const rund=q=>{let d=`M${q[0][0]} ${q[0][1]}`;for(let i=1;i<q.length-1;i++){const[a,b]=q[i],[c,e]=q[i-1],[g,h]=q[i+1],l=Math.hypot(a-c,b-e),m=Math.hypot(g-a,h-b),r=Math.min(7,l/2,m/2);if(!l||!m)continue;d+=`L${a-(a-c)/l*r} ${b-(b-e)/l*r}Q${a} ${b} ${a+(g-a)/m*r} ${b+(h-b)/m*r}`}const z=q[q.length-1];return d+`L${z[0]} ${z[1]}`};
+const rang=(k,w)=>{const r=k.ad.indexOf([kn(w.a),kn(w.b)].sort().join());return r<0?null:(r-(k.ad.length-1)/2)*2.6};
 const weg=(w,i,L)=>{const a=P[w.a],b=P[w.b],n=(i*7)%17*3+4;if(!a||!b)return'';
 if(w.t==='bu'){const y=a.y;return`M${a.x} ${y}H${b.x}`}
 const ua=ort(w.a)==='U',ub=ort(w.b)==='U',K=p=>{const q=P[p];if(p==='XE:PE')return'M';return q.y<850?q.s==='o'?'T':'M':q.s==='o'?'M':'B'},Y={T:TD[0],M:MD[0],B:BD[0]};
 const durch=(p,zx,zd)=>{const q=P[p],d=K(p),y=Y[d]+n,l=[[q.x,q.y],[q.x,y]];if(d!==zd){const y2=Y[zd]+n,mb=(d==='M'&&zd==='B')||(d==='B'&&zd==='M'),x=mb&&(q.x+zx)/2<700?LX[0]+n*.8:RX[0]+n*.8;l.push([x,y],[x,y2])}return l};
 if(ua&&ub){const d=K(w.b),l=durch(w.a,b.x,d);l.push([b.x,Y[d]+n],[b.x,b.y]);return rund(l)}
-if(ua!==ub){const u=ua?w.a:w.b,f=ua?w.b:w.a,k=kabelvon(w,L);if(!k)return`M${a.x} ${a.y}L${b.x} ${b.y}`;const l=durch(u,k.gx,'T'),o=(i%7-3)*1.6,q=P[f];l.push([k.gx+o,TD[0]+n],[k.gx+o,606]);let z;
+if(ua!==ub){const u=ua?w.a:w.b,f=ua?w.b:w.a,k=kabelvon(w,L);if(!k)return`M${a.x} ${a.y}L${b.x} ${b.y}`;const l=durch(u,k.gx,'T'),o=rang(k,w)??(i%7-3)*1.6,q=P[f];l.push([k.gx+o,TD[0]+n],[k.gx+o,606]);let z;
 if(k.z==='S'){const x=1474+i%8*2.6;z=[[k.fx+o,k.fy],[k.fx+o,k.fy+22+i%6*2],[x,k.fy+22+i%6*2],[x,q.y+22],[q.x,q.y+22],[q.x,q.y]];if(f==='U2:PE')z=[[k.fx+o,k.fy],[k.fx+o,k.fy+34],[q.x,k.fy+34],[q.x,q.y]]}
 else{const y=k.z==='MA1'?226:k.z==='XD2'?470+i%4*6:k.z==='XD3'?462+i%9*5:k.fy-14-i%4*3;z=[[k.fx+o,k.fy],[k.fx+o,y],[q.x,y],[q.x,q.y]];if(/^BG[45]:[12]3$|^BG[45]:21$/.test(f)){const x=q.x-13;z=[[k.fx+o,k.fy],[k.fx+o,y],[x,y],[x,q.y+12],[q.x,q.y]]}}
 return rund(l)+rund(z)}
 const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);if(w.t==='luft'){const s=p=>/V1:[24]|ZY:/.test(p)?-46:/V1:1|AZ/.test(p)?46:0,h=p=>p==='DR:1'?-50:p==='DR:2'?50:0;return`M${a.x} ${a.y}C${a.x+h(w.a)} ${a.y+s(w.a)} ${b.x+h(w.b)} ${b.y+s(w.b)} ${b.x} ${b.y}`}
 if(ort(w.a)==='S')return`M${a.x} ${a.y}C${a.x+20} ${a.y+26} ${b.x+20} ${b.y-26} ${b.x} ${b.y}`;
 const s=p=>/^(XD[23]).*\/o$/.test(p)?-60-i%5*7:/^(XD[23]).*\/u$/.test(p)?50:/BG[123]|MB/.test(p)?50+i%4*8:40;return`M${a.x} ${a.y}C${a.x} ${a.y+s(w.a)} ${b.x} ${b.y+s(w.b)} ${b.x} ${b.y}`};
-const mantel=k=>k.z==='S'?`M${k.gx} 604V592Q${k.gx} 578 ${k.gx+14} 578H1494Q1510 578 1510 594V706`:`M${k.gx} 604C${k.gx} 556 ${k.fx} ${k.fy+56} ${k.fx} ${k.fy-4}`;
+const mantel=(k,o=0)=>{if(k.z==='S')return`M${k.gx+o} 606V${592+o}Q${k.gx+o} ${578+o} ${k.gx+14} ${578+o}H1494Q${1510-o} ${578+o} ${1510-o} 594V706`;const d=k.fx>k.gx+30?o:k.fx<k.gx-30?-o:0;return`M${k.gx+o} 606C${k.gx+o} ${556+d} ${k.fx+o} ${k.fy+56+d} ${k.fx+o} ${k.fy-4}`};
 // ---------- feste Platte
 let R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,T=(x,y,t,c='vt',e='')=>`<text x="${x}" y="${y}" class="${c}" ${e}>${t}</text>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,sl=(x,y,t,w)=>{w=w||t.length*8+10;if(oben)return oben.push(sl0(x,y,t,w)),'';return sl0(x,y,t,w)},oben=null,sl0=(x,y,t,w)=>{return R(x-w/2,y-9,w,18,'#fff',1,'stroke="#c9c9c9"')+T(x,y+5,t,'vt vl')};
 const schlitz=(x,y,w,h,v)=>{let s=R(x,y,w,h,'#8f8d88',2);if(v)for(let i=y+6;i<y+h-6;i+=9)s+=R(x-5,i,6,4,'#8f8d88')+R(x+w-1,i,6,4,'#8f8d88');else for(let i=x+6;i<x+w-6;i+=9)s+=R(i,y-5,4,6,'#8f8d88')+R(i,y+h-1,4,6,'#8f8d88');return s+R(x+4,y+4,w-8,h-8,'#5d5b57',2)},
@@ -182,5 +183,5 @@ if(p.dreh>.2&&!p.block&&s.z>.1)for(let i=0;i<7;i++){const x=370-((s.t*120*p.dreh
 o+=`<g transform="translate(108 110) rotate(${-a*.9})"><path d="M0 0v84" stroke="#e0a92f" stroke-width="9" stroke-linecap="round"/></g>`+R(56,24,20,58,'#d6b93a',4,'stroke="#7b681a"')+R(63,82,6,10+s.z*22,'#dfe3e6')+T(28,58,'Z1','at');
 o+=`<g transform="translate(250 104) rotate(${Math.max(0,p.block?0:p.dreh*50)})"><path d="M0 0v52" stroke="#d8cf9a" stroke-width="7"/></g>`+R(240,82,20,18,s.bg.BG1?'#ffb21f':'#ffd84a',3,'stroke="#5b4a10"')+T(250,72,'BG1','at');for(const[g,y]of[['BG4',34],['BG5',66]])o+=C(88,y,6,s.bg[g]?'#ffb21f':'#8d8a83')+T(118,y+6,g,'at');
 if(p.block)o+=R(300,106,14,94,'#6b5a45',0)+T(306,222,'Filter','at');if(s.lam.KF3&&!s.zeit)o+=T(300,60,`KF3: ${Math.min(s.tz,s.zt).toFixed(1)} / ${s.tz} s`,'at');return[o,620,310]}};
-return{P,B,H,weg,kabel,kabelvon,mantel,platte,lebend,PLAN,planbild,A,kab:()=>kab,R,C,T}})();
+return{P,B,H,weg,kabel,kabelvon,mantel,rang,platte,lebend,PLAN,planbild,A,kab:()=>kab,R,C,T}})();
 if(typeof module!=='undefined')module.exports=VB;
