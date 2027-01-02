@@ -73,3 +73,14 @@
 @media(max-width:480px){#fl[data-sim="1"] #f-leiste .f-zo{display:none}}
 #fl #f-leiste :is(#fb-c,#fb-v,#fb-d,#fb-z) span{display:none}
 #fl #f-pal [data-t]{overflow-wrap:anywhere;hyphens:auto}#fl #f-pal [data-t] *{min-width:0}
+#fl .f-wahl{position:sticky;top:0;z-index:2;background:#fff;padding:8px;display:grid;gap:6px;border-bottom:1px solid var(--l)}
+#fl .f-wahl div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#fl #f-pal .f-wahl button{display:block;min-height:36px;padding:4px 2px;margin:0;font-size:14px;font-weight:600;text-align:center;border:1px solid var(--l);border-radius:6px;background:#fff;color:#241147}
+#fl #f-pal .f-wahl button[aria-pressed=true]{background:#241147;color:#fff;border-color:#241147}
+#fl .f-wahl input{width:100%;min-width:0;box-sizing:border-box;min-height:36px;margin:0;padding:4px 8px;font:400 15px Barlow,Arial,sans-serif;border:1px solid var(--l);border-radius:6px;background:#fff;color:#241147}
+#fl #f-pal summary{top:93px}
+#fl #f-pal [hidden]{display:none}
+#fl .w-gr i{background:#8f6fe6}
+#fl .w-gr i::after{background:#fff}
+#fl .w-gr i:hover,#fl .w-gr i:focus-visible,#fl.w-zieh .w-gr i{background:#e0358c}
+@media(max-width:899px){#fl #f-pal .f-wahl button{min-height:44px;font-size:16px}#fl .f-wahl input{min-height:44px;font-size:16px}#fl #f-pal summary{top:111px}}
